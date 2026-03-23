@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Stitch Real Estate | Deep Dive</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed": "#e2e2e2",
+                        "surface-container": "#201f20",
+                        "primary-fixed-dim": "#ffba3f",
+                        "secondary-fixed": "#9cf0ff",
+                        "on-secondary-fixed": "#001f24",
+                        "surface": "#131314",
+                        "surface-tint": "#ffba3f",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#004f58",
+                        "surface-container-lowest": "#0e0e0f",
+                        "on-primary-fixed-variant": "#604100",
+                        "inverse-primary": "#7f5600",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "secondary-container": "#00e3fd",
+                        "on-tertiary-container": "#787a7a",
+                        "on-primary": "#432c00",
+                        "primary": "#ffba3f",
+                        "inverse-on-surface": "#313031",
+                        "inverse-surface": "#e5e2e3",
+                        "surface-dim": "#131314",
+                        "on-surface": "#e5e2e3",
+                        "secondary": "#bdf4ff",
+                        "on-surface-variant": "#c7c6ca",
+                        "on-secondary-container": "#00616d",
+                        "background": "#131314",
+                        "surface-variant": "#353436",
+                        "outline": "#919094",
+                        "secondary-fixed-dim": "#00daf3",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "surface-bright": "#3a393a",
+                        "surface-container-highest": "#353436",
+                        "on-error": "#690005",
+                        "primary-fixed": "#ffdeae",
+                        "outline-variant": "#46464a",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#c6c6c7",
+                        "on-tertiary": "#2f3131",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "on-secondary": "#00363d",
+                        "on-primary-container": "#a37000",
+                        "tertiary-container": "#090b0b",
+                        "primary-container": "#110800",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed": "#281800",
+                        "surface-container-high": "#2a2a2b",
+                        "on-background": "#e5e2e3",
+                        "surface-container-low": "#1c1b1c"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass-panel {
+            background: rgba(32, 31, 32, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 15px rgba(255, 186, 63, 0.3);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .mask-gradient-bottom {
+            mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body selection:bg-primary selection:text-on-primary">
+    <!-- Shared TopAppBar -->
+    <header
+        class="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-8 py-3 bg-surface/10 dark:bg-zinc-950/10 backdrop-blur-xl rounded-full mt-4 mx-auto max-w-5xl shadow-[0_0_24px_rgba(255,186,63,0.05)] tonal-transition">
+        <div class="text-xl font-bold tracking-tighter text-[#ffba3f] font-headline">Stitch Real Estate</div>
+        <nav class="hidden md:flex items-center gap-8">
+            <a class="font-['Space_Grotesk'] uppercase tracking-[0.1rem] text-[0.6875rem] text-zinc-400 hover:text-zinc-100 transition-colors duration-500 hover:bg-zinc-800/40 hover:backdrop-blur-2xl transition-all duration-500 ease-out scale-105 active:scale-95"
+                href="#">Curated</a>
+            <a class="font-['Space_Grotesk'] uppercase tracking-[0.1rem] text-[0.6875rem] text-[#ffba3f] font-bold border-b border-[#ffba3f] pb-1 hover:bg-zinc-800/40 hover:backdrop-blur-2xl transition-all duration-500 ease-out scale-105 active:scale-95"
+                href="#">Spatial</a>
+            <a class="font-['Space_Grotesk'] uppercase tracking-[0.1rem] text-[0.6875rem] text-zinc-400 hover:text-zinc-100 transition-colors duration-500 hover:bg-zinc-800/40 hover:backdrop-blur-2xl transition-all duration-500 ease-out scale-105 active:scale-95"
+                href="#">Blueprint</a>
+            <a class="font-['Space_Grotesk'] uppercase tracking-[0.1rem] text-[0.6875rem] text-zinc-400 hover:text-zinc-100 transition-colors duration-500 hover:bg-zinc-800/40 hover:backdrop-blur-2xl transition-all duration-500 ease-out scale-105 active:scale-95"
+                href="#">Archive</a>
+        </nav>
+        <div class="flex items-center gap-4">
+            <div class="relative hidden sm:block">
+                <input
+                    class="bg-surface-container-low/30 border-none rounded-full py-1.5 px-4 text-xs focus:ring-1 focus:ring-primary/50 w-48 placeholder:text-zinc-600"
+                    placeholder="Search spaces..." type="text" />
+            </div>
+            <button class="text-[#ffba3f] p-1 rounded-full hover:bg-zinc-800/40 transition-all duration-500">
+                <span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+            </button>
+        </div>
+    </header>
+    <main class="relative min-h-screen pt-24 pb-32">
+        <!-- Hero Section: Cinematic Property View -->
+        <section class="relative w-full h-[870px] px-6 lg:px-12 overflow-hidden">
+            <div class="relative w-full h-full rounded-[2rem] overflow-hidden shadow-2xl">
+                <img class="w-full h-full object-cover scale-105"
+                    data-alt="Modernist luxury villa with infinity pool at dusk"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwDrpJOC1QN8G_GqAf_lWqyYv_n-ocl7N8Y55s88opHeUpM0MwdceLW77VeI_9NTNt4W3RzmBcq5amPApSq16NwZr0TJLBYaDiLD9vDKUDJ_Fu8NZ0Z-eWe7BxI4K5kzIRrR8TGILqdi-Fk69-vXDyYuvLPxSplFw6arUZ_HNSiTj9y4aJzNPlWTZZeqWN00lIqszYyEY3vpsiKnLXaYpm-vxv1R-mpDpVsM0QC_SjFnylGqCLbeQ77T6zPmdjE2yT3E1_NjSkvwZB" />
+                <!-- Gradient Overlays -->
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-r from-background/40 to-transparent"></div>
+                <!-- Floating Property Badge -->
+                <div class="absolute top-8 left-8 flex flex-col gap-2">
+                    <span
+                        class="bg-primary/20 backdrop-blur-md text-primary font-headline text-[0.6875rem] tracking-[0.2em] px-4 py-1.5 rounded-full border border-primary/30">
+                        AVAILABLE · Q4 2024
+                    </span>
+                </div>
+                <!-- Central CTA: Enter Space -->
+                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                    <button
+                        class="pointer-events-auto group relative flex items-center gap-4 bg-surface/20 hover:bg-surface/40 backdrop-blur-2xl border border-white/10 px-8 py-4 rounded-full transition-all duration-700 hover:scale-110 active:scale-95 shadow-[0_0_50px_rgba(255,186,63,0.15)]">
+                        <span class="text-white font-headline text-lg tracking-widest uppercase">Enter Space</span>
+                        <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary">
+                            <span class="material-symbols-outlined" data-icon="spatial_tracking">spatial_tracking</span>
+                        </div>
+                        <!-- Decorative Ring -->
+                        <div class="absolute -inset-2 border border-primary/20 rounded-full animate-pulse"></div>
+                    </button>
+                    <p class="mt-6 text-zinc-400 font-label text-xs tracking-widest uppercase opacity-60">Immerse in
+                        360° Vision Pro Mode</p>
+                </div>
+                <!-- Property Summary Overlay -->
+                <div
+                    class="absolute bottom-12 left-12 right-12 flex flex-col lg:flex-row justify-between items-end gap-8">
+                    <div class="max-w-2xl">
+                        <h1
+                            class="font-headline text-5xl md:text-7xl font-bold tracking-tighter text-white mb-4 leading-none">
+                            The Obsidian Pavilion</h1>
+                        <p class="text-zinc-300 font-body text-lg max-w-lg leading-relaxed">
+                            A masterpiece of dark minimalism nestled in the Hollywood Hills, featuring panoramic basalt
+                            walls and zero-edge spatial pools.
+                        </p>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="glass-panel border border-white/5 p-6 rounded-2xl flex flex-col min-w-[160px]">
+                            <span
+                                class="text-zinc-500 font-label text-[0.625rem] tracking-widest uppercase mb-1">Inquiry
+                                Price</span>
+                            <span class="text-primary font-headline text-2xl font-bold">$12,450,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Bento Grid Details -->
+        <section class="max-w-7xl mx-auto px-6 lg:px-12 mt-24 grid grid-cols-1 md:grid-cols-12 gap-6">
+            <!-- Main Content: Description & Vision -->
+            <div class="md:col-span-8 flex flex-col gap-6">
+                <div class="glass-panel rounded-[2rem] p-10 border border-white/5">
+                    <div class="flex items-center gap-4 mb-8">
+                        <span class="w-12 h-[1px] bg-primary"></span>
+                        <h2 class="font-headline text-sm tracking-[0.3em] text-primary uppercase">Architectural
+                            Narrative</h2>
+                    </div>
+                    <p class="font-body text-xl text-zinc-300 leading-relaxed mb-8">
+                        Designed by Studio Stitch, the Pavilion explores the tension between shadows and light. Every
+                        surface is finished in hand-polished blackened concrete, contrasting with floor-to-ceiling smart
+                        glass that shifts opacity based on the sun's position.
+                    </p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 py-8 border-t border-white/5">
+                        <div class="flex flex-col">
+                            <span class="text-zinc-500 text-[0.625rem] tracking-widest uppercase mb-2">Living
+                                Space</span>
+                            <span class="text-white font-headline text-xl">6,400 SQFT</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-zinc-500 text-[0.625rem] tracking-widest uppercase mb-2">Bedrooms</span>
+                            <span class="text-white font-headline text-xl">04 SUITES</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-zinc-500 text-[0.625rem] tracking-widest uppercase mb-2">Bathrooms</span>
+                            <span class="text-white font-headline text-xl">05.5</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-zinc-500 text-[0.625rem] tracking-widest uppercase mb-2">Automated</span>
+                            <span class="text-white font-headline text-xl">FULL IOT</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Interactive 3D Map Section -->
+                <div class="relative h-[500px] rounded-[2rem] overflow-hidden border border-white/5 group">
+                    <div class="absolute inset-0 bg-zinc-900" data-location="Hollywood Hills, Los Angeles" style="">
+                        <!-- Simulated Map Image -->
+                        <img class="w-full h-full object-cover opacity-40 grayscale brightness-50"
+                            data-alt="Dark stylized satellite map of a high-end residential neighborhood"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLvW4Rgllk2yvkj_4gNVjQdAj6u1CL97NxODnSqyXe36hrHQI6XqL9ObUPq4YYQba4SIBmVOA3vlUxcQthqqGVRLSuEilAwZZUnV3CWsturYYoGL5-r4BrfX_0LQuwOKB-5gX4BzjfHommQdIipLmN7pLmkFIYZ7jXW8vVz07buhwpdf-a5-jJcGrKTszvuJsFERc6H0BCxNyTE9bcOyZKEp2CEsgGu5i8vczCaxS5PqbddgWwhjoi-pLOhl9CDyyyOurgl6MKHDYR" />
+                    </div>
+                    <!-- Map HUD Overlays -->
+                    <div class="absolute inset-0 p-8 flex flex-col justify-between pointer-events-none">
+                        <div class="flex justify-between items-start pointer-events-auto">
+                            <div class="glass-panel px-6 py-4 rounded-2xl border border-white/10">
+                                <h3 class="font-headline text-white text-lg flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-secondary"
+                                        data-icon="location_on">location_on</span>
+                                    The Neighborhood
+                                </h3>
+                                <p class="text-zinc-400 text-xs tracking-wide">HOLLYWOOD HILLS WEST, CA</p>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <button
+                                    class="glass-panel w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white hover:bg-white/10 transition-colors">
+                                    <span class="material-symbols-outlined" data-icon="add">add</span>
+                                </button>
+                                <button
+                                    class="glass-panel w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white hover:bg-white/10 transition-colors">
+                                    <span class="material-symbols-outlined" data-icon="remove">remove</span>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Lifestyle Indicators (Map Pins) -->
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
+                            <div class="relative">
+                                <div class="absolute -inset-4 bg-primary/20 rounded-full animate-ping"></div>
+                                <div
+                                    class="w-6 h-6 bg-primary rounded-full border-4 border-background flex items-center justify-center shadow-lg">
+                                </div>
+                                <div
+                                    class="absolute top-full mt-4 left-1/2 -translate-x-1/2 glass-panel whitespace-nowrap px-4 py-2 rounded-xl border border-primary/30 text-xs font-bold text-white shadow-2xl">
+                                    PROPERTY LOCATION
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Lifestyle Data Feed -->
+                        <div class="flex gap-4 overflow-x-auto hide-scrollbar pb-4 pointer-events-auto">
+                            <div
+                                class="glass-panel min-w-[200px] p-4 rounded-2xl border border-white/5 flex items-center gap-4">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary">
+                                    <span class="material-symbols-outlined" data-icon="coffee">coffee</span>
+                                </div>
+                                <div>
+                                    <div class="text-white text-sm font-medium">Equator Coffee</div>
+                                    <div class="text-zinc-500 text-[0.625rem] uppercase tracking-tighter">0.4 Miles · 89
+                                        Walk Score</div>
+                                </div>
+                            </div>
+                            <div
+                                class="glass-panel min-w-[200px] p-4 rounded-2xl border border-white/5 flex items-center gap-4">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary">
+                                    <span class="material-symbols-outlined" data-icon="restaurant">restaurant</span>
+                                </div>
+                                <div>
+                                    <div class="text-white text-sm font-medium">Matsuhisa</div>
+                                    <div class="text-zinc-500 text-[0.625rem] uppercase tracking-tighter">1.2 Miles ·
+                                        Michelin Star</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Side Sidebar: Stats & Contact -->
+            <div class="md:col-span-4 flex flex-col gap-6">
+                <!-- Features Card -->
+                <div class="glass-panel rounded-[2rem] p-8 border border-white/5">
+                    <h3 class="font-headline text-white text-xl mb-6">Key Curations</h3>
+                    <ul class="space-y-6">
+                        <li class="flex items-start gap-4">
+                            <span class="material-symbols-outlined text-primary mt-1"
+                                data-icon="verified">verified</span>
+                            <div>
+                                <span class="block text-white text-sm font-medium">Bespoke Audio</span>
+                                <p class="text-zinc-500 text-xs mt-1">Invisible Sonance spatial audio arrays integrated
+                                    into ceilings.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="material-symbols-outlined text-primary mt-1"
+                                data-icon="verified">verified</span>
+                            <div>
+                                <span class="block text-white text-sm font-medium">Climate Sculpting</span>
+                                <p class="text-zinc-500 text-xs mt-1">Hospital-grade air purification with localized
+                                    zone controls.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="material-symbols-outlined text-primary mt-1"
+                                data-icon="verified">verified</span>
+                            <div>
+                                <span class="block text-white text-sm font-medium">Gallery Garage</span>
+                                <p class="text-zinc-500 text-xs mt-1">6-car climate controlled showroom with turntable
+                                    display.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Agent/Contact Card -->
+                <div class="relative group">
+                    <div
+                        class="absolute -inset-1 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-[2rem] blur opacity-25 group-hover:opacity-50 transition duration-1000">
+                    </div>
+                    <div class="relative glass-panel rounded-[2rem] p-8 border border-white/10">
+                        <div class="flex items-center gap-4 mb-8">
+                            <img class="w-16 h-16 rounded-full object-cover grayscale border-2 border-primary/30"
+                                data-alt="Professional portrait of a luxury real estate curator"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtl45tLRJHOolPxMli7Xn_Z1kVcxGmf4N8EGJi4ifGs7MKyaCnlTqV8X7zf6LWu6eFFs-SFv3R-63c0vzU2_7f6oWmpCHU6u6uYuiHDGA-ATOGTOM-mUHeOt9p2MzMV7jVV3RZnsFBk8nvgzh_Lt2vnIS3BiCVdMbR7Q91TWSOfUpsYoupTRR8YoANzARN3Q9aBYq3EqOfSNgGsmfj4zs_2SCyXJgYg8fo1QlLyDn2u6Br37zZBUOvq68h-wTD8zlUr5q6TJDPD_6a" />
+                            <div>
+                                <h4 class="text-white font-headline">Julian Vance</h4>
+                                <p class="text-zinc-500 text-xs uppercase tracking-widest">Lead Curator</p>
+                            </div>
+                        </div>
+                        <button
+                            class="w-full bg-primary text-on-primary font-headline py-4 rounded-xl font-bold tracking-widest uppercase mb-4 hover:shadow-[0_0_20px_rgba(255,186,63,0.3)] transition-all">
+                            Book Private Tour
+                        </button>
+                        <button
+                            class="w-full border border-white/10 text-white font-headline py-4 rounded-xl font-bold tracking-widest uppercase hover:bg-white/5 transition-all">
+                            Request Blueprint
+                        </button>
+                    </div>
+                </div>
+                <!-- Environmental Score -->
+                <div class="glass-panel rounded-[2rem] p-8 border border-white/5">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-zinc-400 font-label text-[0.625rem] tracking-[0.2em] uppercase">Sustainability
+                            Matrix</h3>
+                        <span class="text-secondary font-headline text-lg">A++</span>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="w-full bg-white/5 h-1 rounded-full overflow-hidden">
+                            <div class="bg-secondary h-full w-[94%]"></div>
+                        </div>
+                        <div class="flex justify-between text-[0.625rem] text-zinc-500 tracking-tighter uppercase">
+                            <span>Solar Efficiency</span>
+                            <span class="text-white">94%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Gallery Teaser Section -->
+        <section class="mt-24 pl-6 lg:pl-12">
+            <h2 class="font-headline text-3xl font-bold text-white mb-12">Perspective Gallery</h2>
+            <div class="flex gap-6 overflow-x-auto hide-scrollbar pb-12 pr-6 lg:pr-12">
+                <div class="min-w-[400px] h-[500px] rounded-[2rem] overflow-hidden flex-shrink-0 group relative">
+                    <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
+                        data-alt="High-end interior living room with dark stone walls"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXUxTBDhciJ6Z6clqmfbsgj6wQ97NEBJhNU5DZHnH_NTK2JvZaWCEGPgVyvwcP4xhiE28UcP6HrHzAB7NZDzYbgTtUd7tUdNa4ncC-6Jfe2m2F-OL53b1d8WPUkF7es7LmV644ppbJSQJJUwBQlkiUFftdfC3zhl3KKUMiqabhlSbMC8YBoBguPmPMDfvRuQmIBugXaCoDAcvRN0fE3H-dM7kP48zNqbZeQIzhX1nOJYBfM5BabBAX6FlW3Ejd6WgCbLd2INoptQRK" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent flex items-end p-8">
+                        <span class="text-white font-headline text-lg tracking-widest">01 / EXTERIOR NIGHT</span>
+                    </div>
+                </div>
+                <div class="min-w-[400px] h-[500px] rounded-[2rem] overflow-hidden flex-shrink-0 group relative">
+                    <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
+                        data-alt="Modern minimalist kitchen with matte black finishes"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhdSXxtHlzJasmWtqRjvL3D8UKC0BCOKqA0miCovtxM09Yk6vdHQlaTiFGrZbGSGL5Id3Ngx63MgD-VGOLYarPkguzLwXsus44L9_KbDhk_w8N95UFeAthxOqHkdgg7iT_FbeyRvTpQJo4Sv1lRnFrXdn3l723FOD1_AirWMazD0TaiTiRI47U_Xy8Hc-FZqHOOoV9wolziE42AUcBYIBfPk1OQzD5R33WulAYCs3A8V3y7Wv9G662fHyn_tr-EWRl5SMoZbBX8gZg" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent flex items-end p-8">
+                        <span class="text-white font-headline text-lg tracking-widest">02 / CULINARY SUITE</span>
+                    </div>
+                </div>
+                <div class="min-w-[400px] h-[500px] rounded-[2rem] overflow-hidden flex-shrink-0 group relative">
+                    <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
+                        data-alt="Zen-inspired master bathroom with floor-to-ceiling glass"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDg3jbOy093_QkjGl1qp0rU9usZjCHUv6raBvdCAaMaboAmoAuCe0DVKicA8RpKMZQyZkV2RozBa2VyCYVlC1IW3DlKlYPmOfwdizIWwDKsFmQhfopRKlLZfDKL1Bf75GinUT0JLUNgZiOO5qdZJjFccfQ10ryxTyGuCU2QLvXs6gGAeOGLT0q57uwcNBrLw_oPGcCjeOOeu8Ar7wiJl2_qWHe_UKWn304K5KWcUy5GpkPMnf1lgVS1lgLSE21eljwtbUhLNAD0rREK" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent flex items-end p-8">
+                        <span class="text-white font-headline text-lg tracking-widest">03 / ZEN SPA</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Shared BottomNavBar -->
+    <footer
+        class="fixed bottom-0 left-0 right-0 z-50 flex justify-center items-center pb-safe gap-4 bg-[#201f20]/15 dark:bg-zinc-900/15 backdrop-blur-2xl rounded-2xl mb-6 mx-auto w-fit px-6 no-line glassmorphism shadow-2xl shadow-black/50">
+        <div class="flex items-center gap-1 py-3">
+            <a class="flex flex-col items-center justify-center text-zinc-500 px-4 py-2 hover:text-white transition-all duration-500 float-animation duration-700"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="explore">explore</span>
+                <span class="font-['Space_Grotesk'] text-[0.625rem] font-medium tracking-widest">Explore</span>
+            </a>
+            <a class="flex flex-col items-center justify-center text-zinc-500 px-4 py-2 hover:text-white transition-all duration-500 float-animation duration-700"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+                <span class="font-['Space_Grotesk'] text-[0.625rem] font-medium tracking-widest">Saved</span>
+            </a>
+            <a class="flex flex-col items-center justify-center text-zinc-500 px-4 py-2 hover:text-white transition-all duration-500 float-animation duration-700"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+                <span class="font-['Space_Grotesk'] text-[0.625rem] font-medium tracking-widest">AI Assistant</span>
+            </a>
+            <a class="flex flex-col items-center justify-center bg-[#ffba3f] text-[#432c00] rounded-xl px-5 py-2 scale-110 shadow-[0_0_15px_rgba(255,186,63,0.4)] float-animation duration-700"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="spatial_tracking"
+                    style="font-variation-settings: 'FILL' 1;">spatial_tracking</span>
+                <span class="font-['Space_Grotesk'] text-[0.625rem] font-medium tracking-widest">Enter Space</span>
+            </a>
+        </div>
+    </footer>
+</body>
+
+</html>
